@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aws-devops-war
+  namespace: devops
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aws-devops-war
+  template:
+    metadata:
+      labels:
+        app: aws-devops-war
+    spec:
+      containers:
+      - name: aws-devops-war
+        image: IMAGE_PLACEHOLDER
+        ports:
+        - containerPort: 8080
